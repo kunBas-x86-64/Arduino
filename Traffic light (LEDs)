@@ -1,0 +1,24 @@
+void setup() {
+  pinMode(13, OUTPUT); // RED light
+  pinMode(12, OUTPUT); // YELLOW light
+  pinMode(11, OUTPUT); // GREEN light
+}
+
+void loop() {
+  // 1. RED LIGHT ON (Stays on for 5 seconds)
+  digitalWrite(13, HIGH);
+  delay(5000); 
+  digitalWrite(13, LOW); // Turns off...
+
+  // 2. GREEN LIGHT ON IMMEDIATELY (Stays on for 5 seconds)
+  digitalWrite(11, HIGH); 
+  delay(5000);
+  digitalWrite(11, LOW); // Turns off...
+
+  // 3. YELLOW LIGHT ON IMMEDIATELY (Stays on for 2 seconds)
+  digitalWrite(12, HIGH); 
+  delay(2000);
+  digitalWrite(12, LOW); // Turns off...
+  
+  // The loop ends and immediately goes back to Red!
+}
