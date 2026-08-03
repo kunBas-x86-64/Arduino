@@ -1,0 +1,50 @@
+#include <Servo.h>
+Servo svo;
+
+const int trigPin = 9;
+const int echoPin = 8;
+
+long dur;
+float dis;
+
+unsigned long pvMillis = 0;
+const long interval = 100;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(12, OUTPUT);
+  svo.attach(4);
+  Serial.begin(9600);
+}
+
+void loop() {
+  unsigned long crentMillis = millis();
+
+  if (crentMillis - pvMillis >= interval) {
+    pvMillis = crentMillis;   // <-- แก้บั๊กที่ 1: อัปเดตเวลาไว้เทียบรอบถัดไป
+
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+
+    dur = pulseIn(echoPin, HIGH, 30000);
+    dis = dur * 0.034 / 2;
+
+    if (dur == 0) {
+      dis = 30; // ไม่เจอวัตถุ -> ถือว่าไกลสุด
+    }
+
+    dis = constrain(dis, 0, 50);           // <-- แก้บั๊กที่ 2: ล็อกช่วงก่อน map
+    int degre = map(dis, 0, 50, 90, 180);
+
+    svo.write(degre);
+
+    Serial.print("dis: ");
+    Serial.print(dis);
+    Serial.print(" cm | degre: ");
+    Serial.println(degre);
+  }
+}
